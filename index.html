@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
   <title>NEXUS AI</title>
 
   <style>
@@ -11,128 +12,271 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --bg: #080d19;
+      --panel: #101a2b;
+      --panel-light: #17243a;
+      --blue: #38bdf8;
+      --blue-dark: #087dbb;
+      --text: #edf6ff;
+      --muted: #8da2bd;
+      --border: rgba(125, 180, 230, .13);
+    }
+
     body {
       margin: 0;
-      background: #090d18;
-      color: #fff;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 0%, #102b49 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
       font-family: Arial, sans-serif;
       display: flex;
       justify-content: center;
-      min-height: 100vh;
     }
 
     main {
       width: 100%;
-      max-width: 850px;
-      padding: 25px;
+      max-width: 1050px;
+      min-height: 100vh;
+      padding: 22px;
       display: flex;
       flex-direction: column;
     }
 
     header {
-      text-align: center;
-      padding: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 12px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #38bdf8, #1765b5);
+      box-shadow: 0 0 25px rgba(56, 189, 248, .2);
     }
 
     h1 {
-      font-size: 38px;
-      color: #65caff;
-      letter-spacing: 4px;
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: 3px;
     }
 
-    header p {
-      color: #9caec5;
+    .subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #80dcb1;
+      font-size: 12px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #40d99b;
+      box-shadow: 0 0 10px #40d99b;
     }
 
     #chat {
       flex: 1;
-      min-height: 350px;
-      max-height: 65vh;
+      width: 100%;
+      padding: 25px 8px;
       overflow-y: auto;
-      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-height: 350px;
+      max-height: calc(100vh - 220px);
+    }
+
+    .welcome {
+      text-align: center;
+      margin: auto;
+      padding: 35px 15px;
+      max-width: 550px;
+    }
+
+    .welcome-icon {
+      font-size: 43px;
+      margin-bottom: 15px;
+      color: var(--blue);
+      text-shadow: 0 0 25px rgba(56, 189, 248, .5);
+    }
+
+    .welcome h2 {
+      font-size: 25px;
+      margin: 0 0 12px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
     }
 
     .message {
-      padding: 14px 17px;
-      border-radius: 14px;
-      margin: 12px 0;
-      line-height: 1.5;
+      max-width: 82%;
+      padding: 15px 18px;
+      border-radius: 17px;
+      line-height: 1.65;
+      font-size: 15px;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+      animation: appear .2s ease;
     }
 
     .user {
-      background: #174b75;
-      margin-left: 15%;
-      text-align: right;
+      align-self: flex-end;
+      background: linear-gradient(135deg, #12669b, #174b75);
+      border: 1px solid rgba(100, 200, 255, .15);
+      border-bottom-right-radius: 5px;
     }
 
     .ai {
-      background: #172337;
-      margin-right: 15%;
+      align-self: flex-start;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 5px;
     }
 
-    form {
+    .ai-label {
+      display: block;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 7px;
+    }
+
+    .thinking {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .composer {
+      width: 100%;
+      padding: 14px;
+      background: rgba(16, 26, 43, .9);
+      border: 1px solid var(--border);
+      border-radius: 19px;
       display: flex;
-      gap: 10px;
-      margin-top: 15px;
+      align-items: flex-end;
+      gap: 12px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, .2);
     }
 
-    input {
+    textarea {
       flex: 1;
       min-width: 0;
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px solid #33445e;
-      background: #111c2d;
-      color: white;
-      font-size: 16px;
+      resize: none;
+      max-height: 150px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      padding: 10px 5px;
+    }
+
+    textarea::placeholder {
+      color: #71849e;
     }
 
     button {
-      padding: 14px 22px;
-      border: 0;
-      border-radius: 12px;
-      background: #168bd1;
+      width: 45px;
+      height: 45px;
+      flex-shrink: 0;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #38bdf8, #087dbb);
       color: white;
-      font-weight: bold;
+      font-size: 20px;
       cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(56, 189, 248, .25);
     }
 
     button:disabled {
-      opacity: .5;
+      opacity: .45;
       cursor: wait;
+      transform: none;
     }
 
-    small {
-      color: #8192a8;
+    .footer {
       text-align: center;
-      margin-top: 15px;
+      color: #62758f;
+      font-size: 11px;
+      padding: 13px 0 3px;
     }
 
-    @media (max-width: 550px) {
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
       main {
-        padding: 12px;
+        padding: 10px;
       }
 
       header {
-        padding: 15px;
+        padding: 14px 8px 18px;
       }
 
       h1 {
-        font-size: 30px;
+        font-size: 19px;
       }
 
-      .user {
-        margin-left: 7%;
+      .logo {
+        width: 40px;
+        height: 40px;
       }
 
-      .ai {
-        margin-right: 7%;
+      #chat {
+        padding: 18px 4px;
+        max-height: calc(100vh - 190px);
       }
 
-      button {
-        padding: 12px 15px;
+      .message {
+        max-width: 92%;
+        font-size: 14px;
+      }
+
+      .composer {
+        padding: 9px;
       }
     }
   </style>
@@ -140,28 +284,51 @@
 
 <body>
   <main>
+
     <header>
-      <h1>NEXUS AI</h1>
-      <p>Inteligência • Memória • Autonomia</p>
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <h1>NEXUS AI</h1>
+          <p class="subtitle">Inteligência • Memória • Autonomia</p>
+        </div>
+      </div>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        Sistema ativo
+      </div>
     </header>
 
     <section id="chat" aria-live="polite">
-      <div class="message ai">
-        Olá! Eu sou a NEXUS. Estou pronta para continuar nossa jornada de aprendizado.
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">✦</div>
+        <h2>Olá! Eu sou a NEXUS.</h2>
+        <p>
+          Estou pronta para conversar, aprender com as informações
+          disponíveis e ajudar você em novas ideias e projetos.
+        </p>
       </div>
     </section>
 
-    <form id="form">
-      <input
+    <form class="composer" id="form">
+      <textarea
         id="input"
         placeholder="Converse com a NEXUS..."
+        rows="1"
         autocomplete="off"
         required
-      >
-      <button id="sendButton" type="submit">Enviar</button>
+      ></textarea>
+
+      <button id="sendButton" type="submit" aria-label="Enviar mensagem">
+        ↑
+      </button>
     </form>
 
-    <small>NEXUS AI • Sistema de inteligência artificial</small>
+    <div class="footer">
+      NEXUS AI • Assistente inteligente
+    </div>
+
   </main>
 
   <script>
@@ -172,11 +339,11 @@
     const input = document.getElementById("input");
     const chat = document.getElementById("chat");
     const sendButton = document.getElementById("sendButton");
+    const welcome = document.getElementById("welcome");
 
     // IDENTIDADE DA SESSÃO
     function getSessionId() {
       let id = localStorage.getItem("nexus_session_id");
-
       const valid = /^[a-zA-Z0-9_-]{20,100}$/;
 
       if (!id || !valid.test(id)) {
@@ -193,7 +360,20 @@
     function addMessage(text, type) {
       const div = document.createElement("div");
       div.className = "message " + type;
-      div.textContent = text;
+
+      if (type === "ai") {
+        const label = document.createElement("span");
+        label.className = "ai-label";
+        label.textContent = "NEXUS AI";
+
+        const content = document.createElement("div");
+        content.textContent = text;
+
+        div.append(label, content);
+        div.contentElement = content;
+      } else {
+        div.textContent = text;
+      }
 
       chat.appendChild(div);
       chat.scrollTop = chat.scrollHeight;
@@ -214,21 +394,27 @@
 
         try {
           const data = JSON.parse(raw);
-
           const parts =
             data.candidates?.[0]?.content?.parts || [];
 
           for (const part of parts) {
             if (part.text) {
-              pending.textContent += part.text;
+              pending.contentElement.textContent += part.text;
               chat.scrollTop = chat.scrollHeight;
             }
           }
         } catch (error) {
-          console.error("Erro ao interpretar resposta:", error);
+          console.warn("Evento SSE inválido:", error);
         }
       }
     }
+
+    // AJUSTAR ALTURA DO CAMPO
+    input.addEventListener("input", () => {
+      input.style.height = "auto";
+      input.style.height =
+        Math.min(input.scrollHeight, 150) + "px";
+    });
 
     // ENVIAR MENSAGEM
     form.addEventListener("submit", async (event) => {
@@ -236,17 +422,22 @@
 
       const message = input.value.trim();
 
-      if (!message) return;
+      if (!message || sendButton.disabled) return;
+
+      if (welcome) welcome.remove();
 
       addMessage(message, "user");
 
       input.value = "";
+      input.style.height = "auto";
       sendButton.disabled = true;
 
       const pending = addMessage(
-        "NEXUS AI está pensando...",
+        "Estou pensando...",
         "ai"
       );
+
+      pending.contentElement.classList.add("thinking");
 
       try {
         const response = await fetch(API_URL, {
@@ -255,18 +446,16 @@
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            message: message,
-            sessionId: sessionId
+            message,
+            sessionId
           })
         });
 
-        // VERIFICAR ERROS DO SERVIDOR
         if (!response.ok) {
           let errorMessage = "Erro no servidor.";
 
           try {
             const data = await response.json();
-
             errorMessage =
               data.details || data.error || errorMessage;
           } catch {}
@@ -280,13 +469,13 @@
           throw new Error("O servidor não enviou uma resposta.");
         }
 
-        pending.textContent = "";
+        pending.contentElement.textContent = "";
+        pending.contentElement.classList.remove("thinking");
 
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
 
         let buffer = "";
-        let receivedText = false;
 
         while (true) {
           const { value, done } = await reader.read();
@@ -298,39 +487,35 @@
           });
 
           const events = buffer.split(/\r?\n\r?\n/);
-
           buffer = events.pop() || "";
 
           for (const event of events) {
             processEvent(event, pending);
           }
-
-          if (pending.textContent.length > 0) {
-            receivedText = true;
-          }
         }
 
-        // PROCESSAR EVENTUAL CONTEÚDO RESTANTE
         buffer += decoder.decode();
 
         if (buffer.trim()) {
           processEvent(buffer, pending);
         }
 
-        if (!receivedText && !pending.textContent) {
-          pending.textContent =
+        if (!pending.contentElement.textContent.trim()) {
+          pending.contentElement.textContent =
             "A NEXUS não recebeu uma resposta da IA.";
         }
 
       } catch (error) {
         console.error("Erro na NEXUS:", error);
 
-        pending.textContent =
-          "Erro: " + error.message;
+        pending.contentElement.classList.remove("thinking");
+        pending.contentElement.textContent =
+          "Não consegui responder agora. " + error.message;
 
       } finally {
         sendButton.disabled = false;
         input.focus();
+        chat.scrollTop = chat.scrollHeight;
       }
     });
   </script>
