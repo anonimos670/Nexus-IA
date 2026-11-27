@@ -2,522 +2,352 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d19">
-  <title>NEXUS AI</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg: #080d19;
-      --panel: #101a2b;
-      --panel-light: #17243a;
-      --blue: #38bdf8;
-      --blue-dark: #087dbb;
-      --text: #edf6ff;
-      --muted: #8da2bd;
-      --border: rgba(125, 180, 230, .13);
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 50% 0%, #102b49 0%, transparent 48%),
-        var(--bg);
-      color: var(--text);
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-    }
-
-    main {
-      width: 100%;
-      max-width: 1050px;
-      min-height: 100vh;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 12px 24px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      color: white;
-      font-size: 22px;
-      font-weight: bold;
-      background: linear-gradient(135deg, #38bdf8, #1765b5);
-      box-shadow: 0 0 25px rgba(56, 189, 248, .2);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 23px;
-      letter-spacing: 3px;
-    }
-
-    .subtitle {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #80dcb1;
-      font-size: 12px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #40d99b;
-      box-shadow: 0 0 10px #40d99b;
-    }
-
-    #chat {
-      flex: 1;
-      width: 100%;
-      padding: 25px 8px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      min-height: 350px;
-      max-height: calc(100vh - 220px);
-    }
-
-    .welcome {
-      text-align: center;
-      margin: auto;
-      padding: 35px 15px;
-      max-width: 550px;
-    }
-
-    .welcome-icon {
-      font-size: 43px;
-      margin-bottom: 15px;
-      color: var(--blue);
-      text-shadow: 0 0 25px rgba(56, 189, 248, .5);
-    }
-
-    .welcome h2 {
-      font-size: 25px;
-      margin: 0 0 12px;
-    }
-
-    .welcome p {
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 14px;
-    }
-
-    .message {
-      max-width: 82%;
-      padding: 15px 18px;
-      border-radius: 17px;
-      line-height: 1.65;
-      font-size: 15px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      animation: appear .2s ease;
-    }
-
-    .user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #12669b, #174b75);
-      border: 1px solid rgba(100, 200, 255, .15);
-      border-bottom-right-radius: 5px;
-    }
-
-    .ai {
-      align-self: flex-start;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 5px;
-    }
-
-    .ai-label {
-      display: block;
-      color: var(--blue);
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      margin-bottom: 7px;
-    }
-
-    .thinking {
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    .composer {
-      width: 100%;
-      padding: 14px;
-      background: rgba(16, 26, 43, .9);
-      border: 1px solid var(--border);
-      border-radius: 19px;
-      display: flex;
-      align-items: flex-end;
-      gap: 12px;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, .2);
-    }
-
-    textarea {
-      flex: 1;
-      min-width: 0;
-      resize: none;
-      max-height: 150px;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: var(--text);
-      font: inherit;
-      font-size: 15px;
-      padding: 10px 5px;
-    }
-
-    textarea::placeholder {
-      color: #71849e;
-    }
-
-    button {
-      width: 45px;
-      height: 45px;
-      flex-shrink: 0;
-      border: none;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #38bdf8, #087dbb);
-      color: white;
-      font-size: 20px;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 20px rgba(56, 189, 248, .25);
-    }
-
-    button:disabled {
-      opacity: .45;
-      cursor: wait;
-      transform: none;
-    }
-
-    .footer {
-      text-align: center;
-      color: #62758f;
-      font-size: 11px;
-      padding: 13px 0 3px;
-    }
-
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 600px) {
-      main {
-        padding: 10px;
-      }
-
-      header {
-        padding: 14px 8px 18px;
-      }
-
-      h1 {
-        font-size: 19px;
-      }
-
-      .logo {
-        width: 40px;
-        height: 40px;
-      }
-
-      #chat {
-        padding: 18px 4px;
-        max-height: calc(100vh - 190px);
-      }
-
-      .message {
-        max-width: 92%;
-        font-size: 14px;
-      }
-
-      .composer {
-        padding: 9px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>NEXUS AI</title>
+<style>
+:root{--bg:#080d19;--panel:#101a2b;--panel2:#17243a;--blue:#38bdf8;--text:#edf6ff;--muted:#8da2bd;--border:rgba(125,180,230,.14);--danger:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102b49 0%,transparent 48%),var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh;max-width:1500px;margin:auto}
+.sidebar{background:rgba(8,14,26,.92);border-right:1px solid var(--border);padding:18px;display:flex;flex-direction:column;min-width:0}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 4px 20px;border-bottom:1px solid var(--border)}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#38bdf8,#1765b5);font-weight:bold;font-size:21px}
+.brand h1{font-size:18px;letter-spacing:3px;margin:0}.brand small{color:var(--muted);font-size:11px}
+.new-chat{margin:18px 0 14px;width:100%;padding:12px;border:1px solid rgba(56,189,248,.35);border-radius:12px;background:#102b43;color:var(--text);text-align:left}
+.section-label{font-size:10px;letter-spacing:1.5px;color:#7890ad;margin:10px 4px}
+.history{overflow:auto;display:flex;flex-direction:column;gap:5px;flex:1}
+.conversation{display:flex;align-items:center;gap:6px;border-radius:10px;padding:9px 8px;color:#c8d8e9}
+.conversation.active{background:var(--panel2)}.conversation-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;cursor:pointer}
+.conversation button{border:0;background:transparent;color:var(--muted);padding:5px;border-radius:6px}.conversation button:hover{background:#26364d;color:white}
+.sidebar-note{font-size:10px;color:#637995;line-height:1.5;border-top:1px solid var(--border);padding:13px 4px 0}
+.main{min-width:0;display:flex;flex-direction:column;height:100vh;padding:0 26px 16px}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0}
+.top-title{font-weight:bold;letter-spacing:1px}.status{display:flex;align-items:center;gap:8px;color:#80dcb1;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#40d99b;box-shadow:0 0 10px #40d99b}
+.mobile-menu{display:none;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:8px 11px;border-radius:9px}
+#chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:24px 4px;min-height:0}
+.welcome{margin:auto;text-align:center;max-width:560px;padding:30px 15px}.welcome-icon{font-size:44px;color:var(--blue);text-shadow:0 0 25px #38bdf866}.welcome h2{font-size:25px;margin:12px 0}.welcome p{color:var(--muted);font-size:14px;line-height:1.7}
+.suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}.suggestions button{background:var(--panel);border:1px solid var(--border);color:#c9d9e9;border-radius:20px;padding:9px 12px;font-size:12px}
+.message{max-width:min(82%,780px);padding:14px 17px;border-radius:16px;line-height:1.65;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.user{align-self:flex-end;background:linear-gradient(135deg,#12669b,#174b75);border:1px solid #64c8ff26;border-bottom-right-radius:5px}
+.message.ai{align-self:flex-start;background:var(--panel);border:1px solid var(--border);border-bottom-left-radius:5px}
+.ai-label{display:block;color:var(--blue);font-size:10px;font-weight:bold;letter-spacing:1px;margin-bottom:7px}
+.message-tools{display:flex;gap:8px;margin-top:8px}.message-tools button{background:transparent;border:0;color:var(--muted);font-size:11px;padding:3px 0}
+.thinking{color:var(--muted);font-style:italic}
+.composer-wrap{flex-shrink:0}.composer{display:flex;align-items:flex-end;gap:10px;padding:12px;background:rgba(16,26,43,.94);border:1px solid var(--border);border-radius:17px;box-shadow:0 10px 35px #0003}
+textarea{flex:1;min-width:0;resize:none;max-height:150px;border:0;outline:0;background:transparent;color:var(--text);font-size:14px;padding:10px 5px;line-height:1.5}
+textarea::placeholder{color:#71849e}.send{width:44px;height:44px;flex-shrink:0;border:0;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#087dbb);color:white;font-size:20px}.send:disabled{opacity:.45;cursor:wait}
+.hint{text-align:center;color:#637995;font-size:10px;padding:9px 0 0}.footer{text-align:center;color:#637995;font-size:10px;padding:8px 0 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20344c;border:1px solid var(--border);padding:10px 14px;border-radius:10px;color:white;font-size:12px;display:none;z-index:5}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:4;inset:0 auto 0 0;width:285px;transform:translateX(-102%);transition:transform .2s;box-shadow:15px 0 45px #0008}.sidebar.open{transform:translateX(0)}.main{padding:0 12px 12px}.mobile-menu{display:block}.topbar{height:62px}.message{max-width:94%}#chat{padding:18px 2px}}
+</style>
 </head>
-
 <body>
-  <main>
-
-    <header>
-      <div class="brand">
-        <div class="logo">N</div>
-        <div>
-          <h1>NEXUS AI</h1>
-          <p class="subtitle">Inteligência • Memória • Autonomia</p>
-        </div>
-      </div>
-
-      <div class="status">
-        <span class="status-dot"></span>
-        Sistema ativo
-      </div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="logo">N</div><div><h1>NEXUS AI</h1><small>Inteligência • Memória • Autonomia</small></div></div>
+    <button class="new-chat" id="newChat">＋ &nbsp; Nova conversa</button>
+    <div class="section-label">SEU HISTÓRICO</div>
+    <div class="history" id="history"></div>
+    <div class="sidebar-note">As conversas ficam salvas no banco do projeto. Este site ainda não possui login: o identificador local não equivale a uma conta protegida.</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuButton" aria-label="Abrir histórico">☰</button><div class="top-title" id="currentTitle">NOVA CONVERSA</div></div>
+      <div class="status"><span class="dot"></span><span id="statusText">Sistema ativo</span></div>
     </header>
-
-    <section id="chat" aria-live="polite">
-      <div class="welcome" id="welcome">
-        <div class="welcome-icon">✦</div>
-        <h2>Olá! Eu sou a NEXUS.</h2>
-        <p>
-          Estou pronta para conversar, aprender com as informações
-          disponíveis e ajudar você em novas ideias e projetos.
-        </p>
-      </div>
-    </section>
-
-    <form class="composer" id="form">
-      <textarea
-        id="input"
-        placeholder="Converse com a NEXUS..."
-        rows="1"
-        autocomplete="off"
-        required
-      ></textarea>
-
-      <button id="sendButton" type="submit" aria-label="Enviar mensagem">
-        ↑
-      </button>
-    </form>
-
-    <div class="footer">
-      NEXUS AI • Assistente inteligente
+    <section id="chat" aria-live="polite"></section>
+    <div class="composer-wrap">
+      <form class="composer" id="form">
+        <textarea id="input" rows="1" maxlength="8000" placeholder="Converse com a NEXUS..." autocomplete="off" required></textarea>
+        <button class="send" id="sendButton" type="submit" aria-label="Enviar">↑</button>
+      </form>
+      <div class="hint">Enter para enviar • Shift + Enter para pular linha</div>
+      <div class="footer">NEXUS AI • Assistente inteligente</div>
     </div>
-
   </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const API_URL="https://nexus-ai6124.anonimosf4t4l.workers.dev/";
+const $=id=>document.getElementById(id);
+const chat=$("chat"),input=$("input"),sendButton=$("sendButton");
+let currentConversation=null,isSending=false,conversations=[];
 
-  <script>
-    const API_URL =
-      "https://nexus-ai6124.anonimosf4t4l.workers.dev/";
+function getSessionId(){
+  let id=localStorage.getItem("nexus_session_id");
+  if(!id||!/^[a-zA-Z0-9_-]{20,100}$/.test(id)){
+    id=crypto.randomUUID();
+    localStorage.setItem("nexus_session_id",id);
+  }
+  return id;
+}
+const sessionId=getSessionId();
 
-    const form = document.getElementById("form");
-    const input = document.getElementById("input");
-    const chat = document.getElementById("chat");
-    const sendButton = document.getElementById("sendButton");
-    const welcome = document.getElementById("welcome");
+function toast(message){
+  const el=$("toast");
+  el.textContent=message;
+  el.style.display="block";
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>el.style.display="none",2600);
+}
 
-    // IDENTIDADE DA SESSÃO
-    function getSessionId() {
-      let id = localStorage.getItem("nexus_session_id");
-      const valid = /^[a-zA-Z0-9_-]{20,100}$/;
+async function api(data){
+  const response=await fetch(API_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({...data,sessionId})
+  });
+  const result=await response.json().catch(()=>({error:"Resposta inválida do servidor."}));
+  if(!response.ok)throw new Error(result.details||result.error||`HTTP ${response.status}`);
+  return result;
+}
 
-      if (!id || !valid.test(id)) {
-        id = crypto.randomUUID();
-        localStorage.setItem("nexus_session_id", id);
+function showWelcome(){
+  chat.innerHTML=`<div class="welcome"><div class="welcome-icon">✦</div><h2>Olá! Eu sou a NEXUS.</h2><p>Estou pronta para conversar, pesquisar, organizar ideias e ajudar nos seus projetos. Posso usar memórias e conhecimentos que você escolher salvar.</p><div class="suggestions"><button data-prompt="Quais são suas capacidades?">O que você consegue fazer?</button><button data-prompt="/lembrar Meu projeto se chama NEXUS AI.">Salvar uma memória</button><button data-prompt="Me ajude a planejar um projeto.">Planejar um projeto</button></div></div>`;
+  chat.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{
+    input.value=b.dataset.prompt;
+    input.focus();
+  }));
+}
+
+function addMessage(text,role){
+  const box=document.createElement("div");
+  box.className="message "+(role==="assistant"?"ai":"user");
+  if(role==="assistant"){
+    const label=document.createElement("span");
+    label.className="ai-label";
+    label.textContent="NEXUS AI";
+    const content=document.createElement("div");
+    content.textContent=text;
+    const tools=document.createElement("div");
+    tools.className="message-tools";
+    const copy=document.createElement("button");
+    copy.textContent="Copiar resposta";
+    copy.onclick=()=>navigator.clipboard?.writeText(content.textContent)
+      .then(()=>toast("Resposta copiada."))
+      .catch(()=>toast("Não foi possível copiar."));
+    tools.append(copy);
+    box.append(label,content,tools);
+    box.contentElement=content;
+  }else{
+    box.textContent=text;
+  }
+  chat.appendChild(box);
+  chat.scrollTop=chat.scrollHeight;
+  return box;
+}
+
+function renderMessages(messages){
+  chat.innerHTML="";
+  if(!messages.length){
+    showWelcome();
+    return;
+  }
+  for(const message of messages)addMessage(message.content,message.role);
+  chat.scrollTop=chat.scrollHeight;
+}
+
+async function refreshHistory(){
+  const data=await api({action:"list"});
+  conversations=data.conversations||[];
+  const host=$("history");
+  host.innerHTML="";
+  if(!conversations.length){
+    const empty=document.createElement("div");
+    empty.style.cssText="color:#71849e;font-size:12px;padding:8px";
+    empty.textContent="Nenhuma conversa ainda.";
+    host.append(empty);
+    return;
+  }
+
+  for(const item of conversations){
+    const row=document.createElement("div");
+    row.className="conversation"+(item.id===currentConversation?" active":"");
+    const title=document.createElement("div");
+    title.className="conversation-title";
+    title.textContent=item.title;
+    title.title=item.title;
+    title.onclick=()=>openConversation(item.id);
+
+    const rename=document.createElement("button");
+    rename.textContent="✎";
+    rename.title="Renomear";
+    rename.onclick=async()=>{
+      const name=prompt("Novo nome da conversa:",item.title);
+      if(name&&name.trim()){
+        await api({action:"rename",conversationId:item.id,title:name.trim()});
+        await refreshHistory();
+        if(item.id===currentConversation)$("currentTitle").textContent=name.trim().toUpperCase();
       }
+    };
 
-      return id;
-    }
-
-    const sessionId = getSessionId();
-
-    // ADICIONAR MENSAGEM
-    function addMessage(text, type) {
-      const div = document.createElement("div");
-      div.className = "message " + type;
-
-      if (type === "ai") {
-        const label = document.createElement("span");
-        label.className = "ai-label";
-        label.textContent = "NEXUS AI";
-
-        const content = document.createElement("div");
-        content.textContent = text;
-
-        div.append(label, content);
-        div.contentElement = content;
-      } else {
-        div.textContent = text;
+    const del=document.createElement("button");
+    del.textContent="×";
+    del.title="Excluir";
+    del.onclick=async()=>{
+      if(!confirm("Excluir esta conversa e suas mensagens?"))return;
+      await api({action:"delete",conversationId:item.id});
+      if(item.id===currentConversation){
+        currentConversation=null;
+        await createConversation();
       }
+      await refreshHistory();
+    };
 
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
+    row.append(title,rename,del);
+    host.append(row);
+  }
+}
 
-      return div;
-    }
+async function createConversation(){
+  const data=await api({action:"create",title:"Nova conversa"});
+  currentConversation=data.conversation.id;
+  $("currentTitle").textContent="NOVA CONVERSA";
+  showWelcome();
+  await refreshHistory();
+  $("sidebar").classList.remove("open");
+  input.focus();
+}
 
-    // PROCESSAR EVENTOS SSE
-    function processEvent(event, pending) {
-      const lines = event.split(/\r?\n/);
+async function openConversation(id){
+  const data=await api({action:"get",conversationId:id});
+  currentConversation=id;
+  const item=conversations.find(c=>c.id===id);
+  $("currentTitle").textContent=(item?.title||"CONVERSA").toUpperCase();
+  renderMessages(data.messages||[]);
+  await refreshHistory();
+  $("sidebar").classList.remove("open");
+}
 
-      for (const line of lines) {
-        if (!line.startsWith("data:")) continue;
-
-        const raw = line.slice(5).trim();
-
-        if (!raw || raw === "[DONE]") continue;
-
-        try {
-          const data = JSON.parse(raw);
-          const parts =
-            data.candidates?.[0]?.content?.parts || [];
-
-          for (const part of parts) {
-            if (part.text) {
-              pending.contentElement.textContent += part.text;
-              chat.scrollTop = chat.scrollHeight;
-            }
-          }
-        } catch (error) {
-          console.warn("Evento SSE inválido:", error);
+function processEvent(event,pending){
+  for(const line of event.split(/\r?\n/)){
+    if(!line.startsWith("data:"))continue;
+    const raw=line.slice(5).trim();
+    if(!raw||raw==="[DONE]")continue;
+    try{
+      const data=JSON.parse(raw);
+      for(const part of(data.candidates?.[0]?.content?.parts||[])){
+        if(part.text){
+          pending.contentElement.textContent+=part.text;
+          chat.scrollTop=chat.scrollHeight;
         }
       }
-    }
+    }catch{}
+  }
+}
 
-    // AJUSTAR ALTURA DO CAMPO
-    input.addEventListener("input", () => {
-      input.style.height = "auto";
-      input.style.height =
-        Math.min(input.scrollHeight, 150) + "px";
+input.addEventListener("input",()=>{
+  input.style.height="auto";
+  input.style.height=Math.min(input.scrollHeight,150)+"px";
+});
+
+input.addEventListener("keydown",event=>{
+  if(event.key==="Enter"&&!event.shiftKey){
+    event.preventDefault();
+    $("form").requestSubmit();
+  }
+});
+
+$("newChat").addEventListener("click",()=>{
+  if(!isSending)createConversation().catch(e=>toast(e.message));
+});
+
+$("menuButton").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+
+$("form").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const message=input.value.trim();
+  if(!message||isSending)return;
+
+  try{
+    if(!currentConversation)await createConversation();
+
+    isSending=true;
+    sendButton.disabled=true;
+    $("statusText").textContent="Processando";
+
+    if(chat.querySelector(".welcome"))chat.innerHTML="";
+    addMessage(message,"user");
+    input.value="";
+    input.style.height="auto";
+
+    const pending=addMessage("A NEXUS está pensando...","assistant");
+    pending.contentElement.classList.add("thinking");
+
+    const response=await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message,sessionId,conversationId:currentConversation})
     });
 
-    // ENVIAR MENSAGEM
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    if(!response.ok){
+      const err=await response.json().catch(()=>({}));
+      throw new Error(err.details||err.error||`HTTP ${response.status}`);
+    }
+    if(!response.body)throw new Error("O servidor não enviou uma resposta.");
 
-      const message = input.value.trim();
+    pending.contentElement.textContent="";
+    pending.contentElement.classList.remove("thinking");
 
-      if (!message || sendButton.disabled) return;
+    const reader=response.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer="";
 
-      if (welcome) welcome.remove();
+    while(true){
+      const {value,done}=await reader.read();
+      if(done)break;
+      buffer+=decoder.decode(value,{stream:true});
+      const events=buffer.split(/\r?\n\r?\n/);
+      buffer=events.pop()||"";
+      for(const part of events)processEvent(part,pending);
+    }
 
-      addMessage(message, "user");
+    buffer+=decoder.decode();
+    if(buffer.trim())processEvent(buffer,pending);
 
-      input.value = "";
-      input.style.height = "auto";
-      sendButton.disabled = true;
+    if(!pending.contentElement.textContent.trim()){
+      pending.contentElement.textContent="A NEXUS não recebeu uma resposta.";
+    }
 
-      const pending = addMessage(
-        "Estou pensando...",
-        "ai"
-      );
+    await refreshHistory();
 
-      pending.contentElement.classList.add("thinking");
+    const active=conversations.find(c=>c.id===currentConversation);
+    if(active&&active.title==="Nova conversa"){
+      const title=message.slice(0,42)+(message.length>42?"…":"");
+      await api({action:"rename",conversationId:currentConversation,title});
+      $("currentTitle").textContent=title.toUpperCase();
+      await refreshHistory();
+    }
+  }catch(error){
+    console.error(error);
+    const last=chat.querySelector(".message.ai:last-of-type");
+    if(last?.contentElement){
+      last.contentElement.classList.remove("thinking");
+      last.contentElement.textContent="Não consegui responder agora. "+error.message;
+    }else{
+      toast(error.message);
+    }
+  }finally{
+    isSending=false;
+    sendButton.disabled=false;
+    $("statusText").textContent="Sistema ativo";
+    input.focus();
+    chat.scrollTop=chat.scrollHeight;
+  }
+});
 
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            message,
-            sessionId
-          })
-        });
-
-        if (!response.ok) {
-          let errorMessage = "Erro no servidor.";
-
-          try {
-            const data = await response.json();
-            errorMessage =
-              data.details || data.error || errorMessage;
-          } catch {}
-
-          throw new Error(
-            `HTTP ${response.status}: ${errorMessage}`
-          );
-        }
-
-        if (!response.body) {
-          throw new Error("O servidor não enviou uma resposta.");
-        }
-
-        pending.contentElement.textContent = "";
-        pending.contentElement.classList.remove("thinking");
-
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-
-        let buffer = "";
-
-        while (true) {
-          const { value, done } = await reader.read();
-
-          if (done) break;
-
-          buffer += decoder.decode(value, {
-            stream: true
-          });
-
-          const events = buffer.split(/\r?\n\r?\n/);
-          buffer = events.pop() || "";
-
-          for (const event of events) {
-            processEvent(event, pending);
-          }
-        }
-
-        buffer += decoder.decode();
-
-        if (buffer.trim()) {
-          processEvent(buffer, pending);
-        }
-
-        if (!pending.contentElement.textContent.trim()) {
-          pending.contentElement.textContent =
-            "A NEXUS não recebeu uma resposta da IA.";
-        }
-
-      } catch (error) {
-        console.error("Erro na NEXUS:", error);
-
-        pending.contentElement.classList.remove("thinking");
-        pending.contentElement.textContent =
-          "Não consegui responder agora. " + error.message;
-
-      } finally {
-        sendButton.disabled = false;
-        input.focus();
-        chat.scrollTop = chat.scrollHeight;
-      }
-    });
-  </script>
+(async()=>{
+  try{
+    await refreshHistory();
+    if(conversations.length)await openConversation(conversations[0].id);
+    else await createConversation();
+  }catch(error){
+    showWelcome();
+    toast("Não consegui carregar o histórico: "+error.message);
+  }
+})();
+</script>
 </body>
 </html>
